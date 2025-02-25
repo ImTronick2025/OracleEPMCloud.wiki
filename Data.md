@@ -100,7 +100,7 @@ SET search_path TO epm;
 -- Según especificación de data solicitada por apply
 
 SELECT 
-  num_anio AS anio,         -- año
+  num_anio AS "Año",         -- año
   num_mes AS mes,
   cod_centro AS Planta,     -- Planta (Centro)
   cod_sku AS sku,
@@ -155,7 +155,7 @@ SET search_path TO epm;
 -- Según especificación de data solicitada por apply
 
 SELECT 
-  num_anio AS anio,                -- año
+  num_anio AS "Año",                -- año
   num_mes AS mes,
   cod_cuenta_operativa AS "Cuenta Operativa",
   cod_centro_costo AS "Centro de costos",
