@@ -1,6 +1,15 @@
 # Documentación de Queries para Oracle EPM
 
-Este documento proporciona las consultas SQL necesarias para extraer datos de las bases de datos en entornos de desarrollo (dev) y calidad (qa) en Google Cloud SQL con PostgreSQL. Estamos utilizando el esquema `epm`.
+Este documento proporciona las consultas SQL necesarias para extraer datos de las bases de datos en entornos de desarrollo (dev) y calidad (qa) en Google Cloud SQL con PostgreSQL, Para las Siguientes Interfaces
+- Jerarquia de Gestion
+- Precios Indirectos de Fabricación
+- Depreciación Industrial
+- Gastos Financieros
+- Plan de Producción
+- Precio de Recurso
+- Transferencias
+
+Se debe utilizar el esquema `epm`.
 
 ## Bases de Datos
 
@@ -35,7 +44,7 @@ SELECT * FROM jerarquia_gestion;
 
 ### Consulta para la integración
 
-Para obtener data de las columnas específicas `nom_vicepresidencia_gestion`, `des_direccion_gestion`, `cod_ceco_s4` y `cod_cuenta_operativa_s4`:
+Para obtener los datos solicitados por APPLY para la integración Jerarquia de Gestion:
 
 ```sql
 SET search_path TO epm;
@@ -61,6 +70,7 @@ FROM jerarquia_gestion;
 | GERENCIA GENERAL            | GERENCIA GENERAL      | PE11100001  | 0659300100              |
 | GERENCIA GENERAL            | GERENCIA GENERAL      | PE11100001  | 0631120020              |
 | GERENCIA GENERAL            | GERENCIA GENERAL      | PE11100001  | 0627301010              |
+
 
 ## Integración: Precios Indirectos de Fabricación
 
@@ -114,6 +124,7 @@ FROM costo_indirecto_fabricacion;
 | 2025 | 1   | 1012   | 000000000000008606 | Depreciacion Industrial  | PEN    | 612.321400 |
 | 2025 | 1   | 1012   | 000000000000008615 | Depreciacion Industrial  | PEN    | 442.921000 |
 | 2025 | 1   | 1012   | 000000000000008615 | Energía / Gas            | PEN    | 169.472200 |
+
 
 ## Integración: Depreciación Industrial
 
@@ -177,6 +188,8 @@ FROM depreciacion_industrial;
 | 2025 | 1   | 683121010        | PE11400055       | PEN    | 92110.660000000       |
 | 2026 | 5   | 682211010        | PE21420600       | PEN    | 17810.590000000       |
 | 2025 | 5   | 682211010        | PE21420600       | PEN    | 17810.590000000       |
+
+
 
 ## Integración: Gastos Financieros
 
